@@ -5,7 +5,7 @@
 - Ouverte à tout consultant qui a une fiche publiée sur claudepartners.fr.
 - Une fiche et un compte GitHub = une place par épreuve.
 - 3 places par épreuve. Les places sont attribuées dans l'ordre d'arrivée des demandes.
-- Le délai court à partir de l'attribution de la place. Sans pull request valide à la date
+- Le délai court à partir de l'attribution de la place. Sans rendu valide à la date
   limite, la place est retirée et rendue disponible.
 - `/abandon` en commentaire de la demande libère la place. Une nouvelle inscription reste
   possible s'il reste des places.

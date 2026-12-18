@@ -103,9 +103,16 @@ async function abandon({ github, context }) {
   await github.rest.issues.update({ ...repo, issue_number: issue.number, state: 'closed', state_reason: 'not_planned' });
 }
 
-async function rendu({ github, context }) {
+// The PR number comes from an untrusted artifact: it only counts if the PR head matches the run.
+async function renduDepuisSignal({ github, context, number, headSha }) {
+  if (!Number.isInteger(number) || number < 1) return;
+  const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_number: number });
+  if (pr.head.sha !== headSha || pr.state !== 'open') return;
+  await rendu({ github, context, pr });
+}
+
+async function rendu({ github, context, pr }) {
   const repo = context.repo;
-  const pr = context.payload.pull_request;
   const author = pr.user.login;
   const files = (await github.paginate(github.rest.pulls.listFiles, { ...repo, pull_number: pr.number, per_page: 100 })).map(
     (f) => f.filename,
@@ -158,4 +165,4 @@ async function expiration({ github, context }) {
   }
 }
 
-module.exports = { inscription, abandon, rendu, expiration };
+module.exports = { inscription, abandon, rendu, renduDepuisSignal, expiration };

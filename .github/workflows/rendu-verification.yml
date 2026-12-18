@@ -1,0 +1,29 @@
+name: Rendu - verification
+on:
+  workflow_run:
+    workflows: [Rendu]
+    types: [completed]
+permissions:
+  issues: write
+  pull-requests: write
+  contents: read
+  actions: read
+jobs:
+  verifier:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pr
+          path: pr
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const number = Number(fs.readFileSync('pr/numero', 'utf8').trim());
+            const robot = require(`${process.env.GITHUB_WORKSPACE}/scripts/robot.js`);
+            await robot.renduDepuisSignal({ github, context, number, headSha: context.payload.workflow_run.head_sha });

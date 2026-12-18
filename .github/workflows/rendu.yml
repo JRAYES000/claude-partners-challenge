@@ -1,22 +1,17 @@
 name: Rendu
-# pull_request_target runs the base branch code only: the PR code is never checked out.
+# Read-only step: it only records the PR number. The trusted workflow
+# "Rendu - verification" (workflow_run) does the checks with write access.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
-concurrency:
-  group: rendu-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
 permissions:
-  issues: write
-  pull-requests: write
   contents: read
 jobs:
-  verifier:
+  signal:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/github-script@v7
+      - run: mkdir pr && echo "${{ github.event.number }}" > pr/numero
+      - uses: actions/upload-artifact@v4
         with:
-          script: |
-            const robot = require(`${process.env.GITHUB_WORKSPACE}/scripts/robot.js`);
-            await robot.rendu({ github, context });
+          name: pr
+          path: pr/

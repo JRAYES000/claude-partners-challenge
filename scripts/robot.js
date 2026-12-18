@@ -1,5 +1,7 @@
 // GitHub glue, called from actions/github-script.
 const R = require('./regles.js');
+const fs = require('fs');
+const path = require('path');
 
 const fmt = (d) => d.toISOString().slice(0, 10);
 
@@ -114,6 +116,11 @@ async function renduDepuisSignal({ github, context, number, headSha }) {
 async function rendu({ github, context, pr }) {
   const repo = context.repo;
   const author = pr.user.login;
+  if (process.env.RENDU_PAR_PR !== 'oui') {
+    await github.rest.issues.addLabels({ ...repo, issue_number: pr.number, labels: ['rendu-invalide'] });
+    await comment(github, repo, pr.number, `@${author}, les rendus ne passent plus par pull request : déposez l'adresse de votre application avec le [formulaire de rendu](https://github.com/${repo.owner}/${repo.repo}/issues/new?template=rendu.yml).`);
+    return;
+  }
   const files = (await github.paginate(github.rest.pulls.listFiles, { ...repo, pull_number: pr.number, per_page: 100 })).map(
     (f) => f.filename,
   );
@@ -150,18 +157,39 @@ async function rendu({ github, context, pr }) {
   await comment(github, repo, pr.number, `Rendu conforme, rattaché à l'inscription #${inscriptionIssue.number}. Il sera noté après la date limite.`);
 }
 
+// Sends the public bench to <app>/api/banc and checks the answer format.
+async function callBanc(app, slug, bancFile) {
+  const file = path.join(process.cwd(), 'challenges', slug, bancFile);
+  const commentaires = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const url = `${app}/api/banc`;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'User-Agent': 'claude-partners-challenge-robot' },
+      body: JSON.stringify({ commentaires }),
+      signal: AbortSignal.timeout(120000),
+    });
+    if (!res.ok) return [`\`POST ${url}\` a répondu HTTP ${res.status}.`];
+    let data;
+    try { data = await res.json(); } catch { return [`\`POST ${url}\` n'a pas renvoyé de JSON.`]; }
+    return R.checkBanc(data, commentaires.map((c) => c.id)).map((e) => `Banc d'essai : ${e}`);
+  } catch (e) {
+    return [`\`POST ${url}\` est injoignable ou a mis plus de 2 minutes (${e.name}).`];
+  }
+}
+
 // Submission through the "Rendu" issue form: no fork, no git.
 async function renduFormulaire({ github, context }) {
   const repo = context.repo;
   const issue = context.payload.issue;
   const author = issue.user.login;
-  const { slug, entries, errors } = R.checkRendu(issue.body);
+  const { slug, app, errors } = R.checkRendu(issue.body);
   const config = R.loadChallenge(slug);
   let inscriptionIssue = null;
   if (!config) errors.unshift(`L'épreuve \`${slug}\` n'existe pas.`);
   else {
-    if (config.entrees_sortie && entries && entries !== config.entrees_sortie) {
-      errors.push(`sortie.json contient ${entries} entrées, ${config.entrees_sortie} attendues.`);
+    if (config.banc && !errors.some((e) => e.includes('Application'))) {
+      errors.push(...(await callBanc(app, slug, config.banc)));
     }
     const mine = (await listChallengeIssues(github, repo, slug)).filter(
       (i) => i.author.toLowerCase() === author.toLowerCase() && R.isActive(i) && i.labels.includes('inscrit'),
@@ -183,7 +211,7 @@ async function renduFormulaire({ github, context }) {
   await github.rest.issues.addLabels({ ...repo, issue_number: issue.number, labels: ['rendu-valide', `challenge:${slug}`] });
   await github.rest.issues.update({ ...repo, issue_number: issue.number, title: `Rendu : ${slug} — ${author}` });
   await github.rest.issues.addLabels({ ...repo, issue_number: inscriptionIssue.number, labels: ['rendu'] });
-  await comment(github, repo, issue.number, `Rendu conforme, rattaché à l'inscription #${inscriptionIssue.number}. Vous pouvez encore le modifier jusqu'à la date limite ; il sera noté ensuite.`);
+  await comment(github, repo, issue.number, `Rendu conforme : l'application répond au banc d'essai. Rattaché à l'inscription #${inscriptionIssue.number}. Gardez l'application en ligne jusqu'à la note : le jury lui enverra un lot caché. Vous pouvez modifier le rendu jusqu'à la date limite.`);
 }
 
 async function expiration({ github, context }) {

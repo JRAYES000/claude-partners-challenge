@@ -105,27 +105,37 @@ function checkFiles(files, author) {
 
 const URL_RE = /https?:\/\/[^\s)]+/i;
 
+const HTTPS_RE = /^https:\/\/[^\s/]+[^\s]*$/i;
+
 // Checks a submission made through the "Rendu" issue form.
 function checkRendu(body) {
   const f = parseFields(body);
   const slug = (f['Épreuve'] || '').split(/\s/)[0];
+  const app = (f['Application'] || '').trim().replace(/\/+$/, '');
   const errors = [];
+  if (!HTTPS_RE.test(app)) errors.push('Le champ « Application » doit contenir l\'adresse https de votre application en ligne.');
   if (!URL_RE.test(f['Code'] || '')) {
     errors.push('Le champ « Code » doit contenir le lien de votre dépôt public ou une archive .zip.');
   }
   if (!URL_RE.test(f['Vidéo'] || '')) errors.push('Le champ « Vidéo » doit contenir un lien.');
-  let entries = 0;
-  const raw = (f['sortie.json'] || '').replace(/^```(json)?\s*/i, '').replace(/```\s*$/, '').trim();
-  try {
-    const data = JSON.parse(raw);
-    if (!Array.isArray(data)) throw new Error('not an array');
-    const bad = data.filter((r) => !r || typeof r.id !== 'string' || !['contacter', 'ignorer'].includes(r.decision));
-    if (bad.length) errors.push(`${bad.length} entrée(s) de sortie.json sans \`id\` ou avec une \`decision\` autre que « contacter » ou « ignorer ».`);
-    entries = data.length;
-  } catch {
-    errors.push('Le champ « sortie.json » ne contient pas un tableau JSON valide.');
-  }
-  return { slug, entries, errors };
+  return { slug, app, errors };
 }
 
-module.exports = { loadChallenge, parseFields, checkRendu, parseForm, decide, deadline, checkFiles, isActive, labelsOf, keepsPlace };
+// Checks the answer of POST <app>/api/banc for the given input ids.
+function checkBanc(data, ids) {
+  const rows = Array.isArray(data) ? data : data && Array.isArray(data.resultats) ? data.resultats : null;
+  if (!rows) return ['La réponse n\'est pas un tableau JSON (ou un objet { "resultats": [...] }).'];
+  const errors = [];
+  const byId = new Map(rows.filter((r) => r && typeof r.id === 'string').map((r) => [r.id, r]));
+  const missing = ids.filter((id) => !byId.has(id));
+  if (missing.length) errors.push(`${missing.length} commentaire(s) sans réponse (ex. ${missing[0]}).`);
+  const bad = rows.filter((r) => !r || !['contacter', 'ignorer'].includes(r.decision));
+  if (bad.length) errors.push(`${bad.length} décision(s) autre(s) que « contacter » ou « ignorer ».`);
+  const noText = rows.filter((r) => r && r.decision === 'contacter' && (typeof r.commentaire !== 'string' || !r.commentaire.trim()));
+  if (noText.length) errors.push(`${noText.length} contact(s) sans \`commentaire\` rédigé.`);
+  const noDay = rows.filter((r) => r && r.decision === 'contacter' && !Number.isInteger(r.jour));
+  if (noDay.length) errors.push(`${noDay.length} contact(s) sans \`jour\` entier.`);
+  return errors;
+}
+
+module.exports = { loadChallenge, parseFields, checkRendu, checkBanc, parseForm, decide, deadline, checkFiles, isActive, labelsOf, keepsPlace };

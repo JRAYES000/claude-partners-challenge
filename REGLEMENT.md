@@ -12,18 +12,23 @@
 
 ## Rendu
 
-- Le rendu se dépose par le [formulaire de rendu](../../issues/new?template=rendu.yml), avant la
-  date limite. Il contient :
+- Le rendu est un **agent IA en ligne** : une application web accessible sans connexion, sur
+  des données fictives, jusqu'à la publication des notes.
+- Il se dépose par le [formulaire de rendu](../../issues/new?template=rendu.yml), avant la
+  date limite, avec :
+  - l'adresse https de l'application ;
   - le code : lien d'un dépôt public, ou archive .zip glissée dans le champ ;
-  - le contenu de `sortie.json` ;
-  - le lien d'une vidéo de 5 minutes au plus (Loom, YouTube non répertoriée) où vous montrez le
-    travail et expliquez vos choix.
+  - le lien d'une vidéo de 5 minutes au plus (Loom, YouTube non répertoriée) où vous montrez
+    l'agent et expliquez vos choix.
+- L'application expose le point d'entrée que décrit l'épreuve. Le robot l'appelle au dépôt ;
+  le jury l'appelle ensuite avec un lot caché. Une application hors ligne au moment de la
+  note reçoit 0 sur la partie automatique.
+- Pendant l'épreuve, l'agent n'agit sur aucun compte réel d'École Naturo. Le branchement sur
+  le vrai compte se fait pendant la journée d'essai payée.
 - Le code contient les fichiers que l'épreuve demande, dont `PROCESS.md` : les prompts,
   skills, agents et scripts utilisés avec Claude.
-- Une pull request dans `rendus/<épreuve>/<pseudo-github>/` reste acceptée. Elle ne doit toucher
-  aucun autre fichier, et contient alors `VIDEO.md` et `PROCESS.md`.
-- Aucun identifiant, mot de passe, clé d'API ni jeton dans le rendu. Un rendu qui en contient
-  est refusé.
+- Aucun identifiant, mot de passe, clé d'API ni jeton dans le code ou le formulaire. Un rendu
+  qui en contient est refusé.
 - Les rendus sont publics : n'y mettez rien de confidentiel.
 
 ## Notation
@@ -44,7 +49,7 @@
 
 ## Droits sur les rendus
 
-En ouvrant une pull request, vous cédez à titre gratuit à Claude Partners, Claude Agency et
+En déposant un rendu, vous cédez à titre gratuit à Claude Partners, Claude Agency et
 École Naturo le droit d'utiliser, de modifier et de publier tout ou partie du rendu (code,
 textes, prompts, documents), pour tout usage et sans limite de durée. Vous restez libre de
 réutiliser votre propre travail.

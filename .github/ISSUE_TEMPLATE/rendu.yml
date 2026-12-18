@@ -1,5 +1,5 @@
 name: Rendu d'une épreuve
-description: Déposer votre travail, sans fork ni git
+description: Déposer l'adresse de votre application, sans fork ni git
 title: "Rendu"
 labels: ["depot-rendu"]
 body:
@@ -15,21 +15,23 @@ body:
         - instagram-prospection-naturo — Agent de prospection Instagram (École Naturo)
     validations:
       required: true
+  - type: input
+    id: app
+    attributes:
+      label: Application
+      description: |
+        L'adresse https de votre application en ligne. Elle s'ouvre sans connexion, sur des données fictives.
+        Le robot envoie le banc d'essai à POST <adresse>/api/banc et vérifie la réponse.
+      placeholder: https://mon-agent.example.com
+    validations:
+      required: true
   - type: textarea
     id: code
     attributes:
       label: Code
       description: |
         Le lien de votre dépôt public (GitHub, GitLab…), OU une archive .zip glissée ici.
-        Le code contient aussi les fichiers demandés par l'épreuve (README.md, STRATEGIE.md, SECURITE.md, PROCESS.md).
-    validations:
-      required: true
-  - type: textarea
-    id: sortie
-    attributes:
-      label: sortie.json
-      description: Collez le contenu complet de sortie.json.
-      render: json
+        Le code contient aussi README.md, STRATEGIE.md, SECURITE.md et PROCESS.md.
     validations:
       required: true
   - type: input

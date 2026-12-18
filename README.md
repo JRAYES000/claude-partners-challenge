@@ -23,18 +23,16 @@ Aucun fork ni git à connaître : tout se fait par deux formulaires.
 1. Avoir une fiche publiée sur claudepartners.fr ([s'inscrire](https://claudepartners.fr/prestataires/inscription/)).
 2. Remplir la [demande d'inscription](../../issues/new?template=inscription.yml) : épreuve choisie
    et lien de votre fiche. Le robot répond en une minute : place attribuée ou épreuve complète.
-3. Avant la date limite, remplir le [formulaire de rendu](../../issues/new?template=rendu.yml) :
-   le lien de votre dépôt public ou une archive .zip glissée dans le champ, votre `sortie.json`
-   collé tel quel, et le lien de votre vidéo. Le robot vérifie en une minute ; vous pouvez
+3. Avant la date limite, mettre votre agent en ligne et remplir le
+   [formulaire de rendu](../../issues/new?template=rendu.yml) : l'adresse de l'application, le lien
+   du code et celui de votre vidéo. Le robot appelle l'application en une minute ; vous pouvez
    modifier le rendu jusqu'à la date limite.
 
 Pour libérer votre place : écrivez `/abandon` en commentaire de votre demande d'inscription.
 
-Vous préférez git ? Une pull request dans `rendus/<épreuve>/<votre-pseudo-github>/` reste acceptée.
-
 ## Notation
 
-- La plus grande part de la note est calculée sur un **jeu de test caché**, le même pour tous.
+- On note un agent qui marche : le jury envoie à votre application un **lot de test caché**, le même pour tous, et calcule la plus grande part de la note sur ses réponses.
 - Claude note le reste avec la grille publique de chaque épreuve.
 - Julien Rayes valide la note des cinq premiers.
 - Une vidéo de 5 minutes où vous expliquez vos choix est obligatoire.

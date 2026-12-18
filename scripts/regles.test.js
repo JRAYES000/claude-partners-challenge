@@ -76,22 +76,29 @@ test('deadline is creation date plus duration', () => {
   assert.equal(R.deadline('2026-12-18T10:00:00Z', config).toISOString().slice(0, 10), '2027-01-01');
 });
 
-const renduBody = ({ code = 'https://github.com/bob/agent', sortie = '[{"id":"c001","decision":"contacter"}]', video = 'https://loom.com/share/x' } = {}) =>
-  `### Épreuve\n\ninstagram-prospection-naturo — Agent de prospection Instagram (École Naturo)\n\n### Code\n\n${code}\n\n### sortie.json\n\n\`\`\`json\n${sortie}\n\`\`\`\n\n### Vidéo\n\n${video}`;
+const renduBody = ({ app = 'https://agent.example.com', code = 'https://github.com/bob/agent', video = 'https://loom.com/share/x' } = {}) =>
+  `### Épreuve\n\ninstagram-prospection-naturo — Agent de prospection Instagram (École Naturo)\n\n### Application\n\n${app}\n\n### Code\n\n${code}\n\n### Vidéo\n\n${video}`;
 
 test('valid form submission passes', () => {
-  const r = R.checkRendu(renduBody());
-  assert.deepEqual(r, { slug: 'instagram-prospection-naturo', entries: 1, errors: [] });
+  assert.deepEqual(R.checkRendu(renduBody({ app: 'https://agent.example.com/' })), { slug: 'instagram-prospection-naturo', app: 'https://agent.example.com', errors: [] });
 });
 
 test('zip attachment counts as code', () => {
-  const r = R.checkRendu(renduBody({ code: '[agent.zip](https://github.com/user-attachments/files/123/agent.zip)' }));
-  assert.equal(r.errors.length, 0);
+  assert.equal(R.checkRendu(renduBody({ code: '[agent.zip](https://github.com/user-attachments/files/123/agent.zip)' })).errors.length, 0);
 });
 
-test('missing link, bad JSON and bad decision are reported', () => {
+test('missing app, code or video are reported', () => {
+  assert.equal(R.checkRendu(renduBody({ app: 'http://agent.example.com' })).errors.length, 1);
+  assert.equal(R.checkRendu(renduBody({ app: '_No response_' })).errors.length, 1);
   assert.equal(R.checkRendu(renduBody({ code: 'voir mon drive' })).errors.length, 1);
   assert.equal(R.checkRendu(renduBody({ video: '_No response_' })).errors.length, 1);
-  assert.equal(R.checkRendu(renduBody({ sortie: '{pas du json' })).errors.length, 1);
-  assert.equal(R.checkRendu(renduBody({ sortie: '[{"id":"c001","decision":"peut-etre"}]' })).errors.length, 1);
+});
+
+test('bench answer format', () => {
+  const ok = [{ id: 'a', decision: 'contacter', commentaire: 'Et vous ?', jour: 1 }, { id: 'b', decision: 'ignorer' }];
+  assert.deepEqual(R.checkBanc(ok, ['a', 'b']), []);
+  assert.deepEqual(R.checkBanc({ resultats: ok }, ['a', 'b']), []);
+  assert.equal(R.checkBanc(ok, ['a', 'b', 'c']).length, 1);
+  assert.equal(R.checkBanc([{ id: 'a', decision: 'contacter' }], ['a']).length, 2);
+  assert.equal(R.checkBanc({ foo: 1 }, ['a']).length, 1);
 });

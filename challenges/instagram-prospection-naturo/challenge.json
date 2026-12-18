@@ -6,5 +6,5 @@
   "duree_jours": 14,
   "note_minimale": 70,
   "ouvert": true,
-  "entrees_sortie": 48
+  "banc": "donnees/commentaires.json"
 }

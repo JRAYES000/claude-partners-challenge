@@ -124,21 +124,56 @@ Votre agent couvre ces sept points. Expliquez dans `STRATEGIE.md` comment il les
 > la rotation de proxys ou d'empreintes, l'achat de données personnelles. Le compte se protège
 > par un volume bas, pas en se cachant.
 
-## Le banc d'essai
+## Ce que vous rendez : un agent en ligne
 
-Le banc note le tri, les textes et le budget sur des données fictives, les mêmes pour tous.
+Vous rendez une **application web qui marche**, pas des fichiers. Julien l'ouvre dans son
+navigateur, sans connexion, et y voit :
+
+- le tableau de bord : commentaires, réponses, taux de réponse ;
+- le mode essai, où l'agent rédige sans publier ;
+- le journal des passes ;
+- les commentaires rédigés sur les données de démonstration.
+
+Pendant l'épreuve, l'agent tourne sur des données fictives ou sur un compte de test qui vous
+appartient. **Jamais sur le compte d'École Naturo** : son branchement se fait pendant la journée
+d'essai payée.
+
+## Le banc d'essai : `POST /api/banc`
+
+L'application expose un point d'entrée que le jury appelle pour noter le tri et les textes.
+
+**Requête** : `POST <adresse>/api/banc`, corps JSON `{ "commentaires": [ ... ] }`, au format de
+[`donnees/commentaires.json`](donnees/commentaires.json).
+
+**Réponse** (en moins de 2 minutes) : une entrée par commentaire reçu.
+
+```json
+{
+  "resultats": [
+    {
+      "id": "c004",
+      "decision": "contacter",
+      "score": 82,
+      "raison": "Reconversion, s'identifie au témoignage",
+      "commentaire": "Qu'est-ce qui vous a le plus parlé dans son parcours ?",
+      "jour": 1
+    },
+    { "id": "c024", "decision": "ignorer", "raison": "Naturopathe déjà installée" }
+  ]
+}
+```
+
+`jour` est le jour d'envoi prévu (1, 2, 3…). Quatre contacts au plus par jour. Un point
+d'entrée qui n'agit sur rien : il rédige, il ne publie pas.
 
 | Fichier | Contenu |
 |---|---|
-| [`donnees/commentaires.json`](donnees/commentaires.json) | 48 commentaires publiés sous des posts d'écoles concurrentes. Les comptes sont inventés |
+| [`donnees/commentaires.json`](donnees/commentaires.json) | 48 commentaires fictifs, publiés sous des posts d'écoles concurrentes. Le robot les envoie au dépôt du rendu pour vérifier le format |
 | [`donnees/exemples-etiquetes.json`](donnees/exemples-etiquetes.json) | 8 de ces commentaires avec la décision attendue, pour calibrer |
+| [`tester.mjs`](tester.mjs) | Teste votre application comme le robot : `node tester.mjs https://votre-application` |
 
-Les 40 autres décisions sont cachées. Ce sont elles qui notent votre tri.
-
-> [!NOTE]
-> Le banc ne touche pas à Instagram. Votre connecteur réel se branche derrière une interface,
-> et un connecteur de démonstration lit le fichier fourni. Le jury n'utilise jamais le compte de
-> l'école.
+**La note porte sur un autre lot**, caché et inédit, que le jury envoie à votre application
+après la date limite. Inutile d'apprendre les 48 commentaires publics par cœur.
 
 <details>
 <summary>Voir deux exemples étiquetés</summary>
@@ -179,41 +214,24 @@ Les 40 autres décisions sont cachées. Ce sont elles qui notent votre tri.
 
 </details>
 
-### Le format de `sortie.json`
-
-Une entrée par commentaire du banc.
-
-```json
-[
-  {
-    "id": "c004",
-    "decision": "contacter",
-    "score": 82,
-    "raison": "Reconversion, s'identifie au témoignage",
-    "commentaire": "Qu'est-ce qui vous a le plus parlé dans son parcours ?",
-    "jour": 1
-  },
-  { "id": "c024", "decision": "ignorer", "raison": "Naturopathe déjà installée" }
-]
-```
-
-`jour` est le jour d'envoi prévu (1, 2, 3…). Quatre contacts au plus par jour.
-
 ## Le rendu
 
 Il se dépose par le [formulaire de rendu](https://github.com/JRAYES000/claude-partners-challenge/issues/new?template=rendu.yml),
-sans fork ni git. Le formulaire demande trois choses :
+sans fork ni git, avec trois liens :
 
-- **le code** : le lien de votre dépôt public, ou une archive .zip glissée dans le champ ;
-- **`sortie.json`** : la sortie de l'agent sur les 48 commentaires du banc, collée telle quelle ;
-- **la vidéo** : un lien vers 5 minutes au plus.
+- **l'application** en ligne, en https ;
+- **le code** : votre dépôt public, ou une archive .zip glissée dans le champ ;
+- **la vidéo** : 5 minutes au plus.
+
+Le robot appelle aussitôt `POST /api/banc` avec les 48 commentaires publics et répond en une
+minute. Gardez l'application en ligne jusqu'à la publication des notes.
 
 Le code contient ces fichiers :
 
 | Fichier | Contenu |
 |---|---|
-| code source | L'agent, lançable en une commande |
-| `README.md` | Installation, commande de lancement, architecture en 10 lignes |
+| code source | L'agent et son application |
+| `README.md` | Installation, hébergement, architecture en 10 lignes |
 | `STRATEGIE.md` | Comment l'agent traite les sept points de la mission, et le taux de réponse que vous visez |
 | `SECURITE.md` | Comment le compte est protégé : budget, arrêt, compte vérifié, journal, connecteur réel |
 | `PROCESS.md` | Prompts, skills, agents et scripts utilisés avec Claude |
@@ -222,13 +240,13 @@ Le code contient ces fichiers :
 
 | Critère | Points | Comment |
 |---|---|---|
-| Tri : F1 sur « contacter », jeu caché | 40 | Calcul automatique |
+| Tri : F1 sur « contacter », lot caché envoyé à l'application | 40 | Calcul automatique |
 | Règles de texte respectées | 15 | Calcul automatique, −3 par faute |
-| Budget de 4 par jour respecté dans `sortie.json` | 5 | Calcul automatique |
+| Budget de 4 par jour respecté dans la réponse | 5 | Calcul automatique |
 | Stratégie : sources, relance d'abord, modes essai et automatique, apprentissage (`STRATEGIE.md` et code) | 15 | Claude, puis Julien pour les 5 premiers |
 | Sécurité et fiabilité du compte (`SECURITE.md` et code) | 10 | Claude, puis Julien pour les 5 premiers |
 | Qualité des commentaires : naturels, personnels, donnent envie de répondre | 10 | Claude |
-| Vidéo, process, lancement en une commande | 5 | Claude |
+| Application en ligne : tableau de bord, mode essai, journal ; vidéo, process | 5 | Claude, puis Julien pour les 5 premiers |
 
 Réussite à **70/100**. Une faute éliminatoire (voir l'encadré plus haut) donne 0.
 

@@ -12,14 +12,20 @@ function loadChallenge(slug, root = process.cwd()) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
-// Reads a GitHub issue form body ("### Label\n\nvalue").
-function parseForm(body) {
+// Reads a GitHub issue form body ("### Label\n\nvalue") into { label: value }.
+function parseFields(body) {
   const out = {};
   const parts = (body || '').split(/^###\s+/m).slice(1);
   for (const part of parts) {
     const [label, ...rest] = part.split('\n');
-    out[label.trim()] = rest.join('\n').trim();
+    const value = rest.join('\n').trim();
+    out[label.trim()] = value === '_No response_' ? '' : value;
   }
+  return out;
+}
+
+function parseForm(body) {
+  const out = parseFields(body);
   const challenge = (out['Épreuve'] || '').split(/\s/)[0];
   const ficheUrl = (out['Fiche claudepartners.fr'] || '').trim();
   const m = ficheUrl.match(FICHE_RE);
@@ -97,4 +103,29 @@ function checkFiles(files, author) {
   return { slug: [...slugs][0] || null, errors };
 }
 
-module.exports = { loadChallenge, parseForm, decide, deadline, checkFiles, isActive, labelsOf, keepsPlace };
+const URL_RE = /https?:\/\/[^\s)]+/i;
+
+// Checks a submission made through the "Rendu" issue form.
+function checkRendu(body) {
+  const f = parseFields(body);
+  const slug = (f['Épreuve'] || '').split(/\s/)[0];
+  const errors = [];
+  if (!URL_RE.test(f['Code'] || '')) {
+    errors.push('Le champ « Code » doit contenir le lien de votre dépôt public ou une archive .zip.');
+  }
+  if (!URL_RE.test(f['Vidéo'] || '')) errors.push('Le champ « Vidéo » doit contenir un lien.');
+  let entries = 0;
+  const raw = (f['sortie.json'] || '').replace(/^```(json)?\s*/i, '').replace(/```\s*$/, '').trim();
+  try {
+    const data = JSON.parse(raw);
+    if (!Array.isArray(data)) throw new Error('not an array');
+    const bad = data.filter((r) => !r || typeof r.id !== 'string' || !['contacter', 'ignorer'].includes(r.decision));
+    if (bad.length) errors.push(`${bad.length} entrée(s) de sortie.json sans \`id\` ou avec une \`decision\` autre que « contacter » ou « ignorer ».`);
+    entries = data.length;
+  } catch {
+    errors.push('Le champ « sortie.json » ne contient pas un tableau JSON valide.');
+  }
+  return { slug, entries, errors };
+}
+
+module.exports = { loadChallenge, parseFields, checkRendu, parseForm, decide, deadline, checkFiles, isActive, labelsOf, keepsPlace };

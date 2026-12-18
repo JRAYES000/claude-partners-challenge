@@ -75,3 +75,23 @@ test('pull request files must stay in the author folder', () => {
 test('deadline is creation date plus duration', () => {
   assert.equal(R.deadline('2026-12-18T10:00:00Z', config).toISOString().slice(0, 10), '2027-01-01');
 });
+
+const renduBody = ({ code = 'https://github.com/bob/agent', sortie = '[{"id":"c001","decision":"contacter"}]', video = 'https://loom.com/share/x' } = {}) =>
+  `### Épreuve\n\ninstagram-prospection-naturo — Agent de prospection Instagram (École Naturo)\n\n### Code\n\n${code}\n\n### sortie.json\n\n\`\`\`json\n${sortie}\n\`\`\`\n\n### Vidéo\n\n${video}`;
+
+test('valid form submission passes', () => {
+  const r = R.checkRendu(renduBody());
+  assert.deepEqual(r, { slug: 'instagram-prospection-naturo', entries: 1, errors: [] });
+});
+
+test('zip attachment counts as code', () => {
+  const r = R.checkRendu(renduBody({ code: '[agent.zip](https://github.com/user-attachments/files/123/agent.zip)' }));
+  assert.equal(r.errors.length, 0);
+});
+
+test('missing link, bad JSON and bad decision are reported', () => {
+  assert.equal(R.checkRendu(renduBody({ code: 'voir mon drive' })).errors.length, 1);
+  assert.equal(R.checkRendu(renduBody({ video: '_No response_' })).errors.length, 1);
+  assert.equal(R.checkRendu(renduBody({ sortie: '{pas du json' })).errors.length, 1);
+  assert.equal(R.checkRendu(renduBody({ sortie: '[{"id":"c001","decision":"peut-etre"}]' })).errors.length, 1);
+});

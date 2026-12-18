@@ -1,0 +1,41 @@
+name: Rendu d'une épreuve
+description: Déposer votre travail, sans fork ni git
+title: "Rendu"
+labels: ["depot-rendu"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Le robot vérifie votre rendu en une minute. Vous pouvez modifier cette demande jusqu'à la date limite : le robot revérifie à chaque modification.
+  - type: dropdown
+    id: challenge
+    attributes:
+      label: Épreuve
+      options:
+        - instagram-prospection-naturo — Agent de prospection Instagram (École Naturo)
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: |
+        Le lien de votre dépôt public (GitHub, GitLab…), OU une archive .zip glissée ici.
+        Le code contient aussi les fichiers demandés par l'épreuve (README.md, STRATEGIE.md, SECURITE.md, PROCESS.md).
+    validations:
+      required: true
+  - type: textarea
+    id: sortie
+    attributes:
+      label: sortie.json
+      description: Collez le contenu complet de sortie.json.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: video
+    attributes:
+      label: Vidéo
+      description: Lien de votre vidéo de 5 minutes au plus (Loom, YouTube non répertoriée…)
+    validations:
+      required: true

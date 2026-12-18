@@ -150,6 +150,42 @@ async function rendu({ github, context, pr }) {
   await comment(github, repo, pr.number, `Rendu conforme, rattaché à l'inscription #${inscriptionIssue.number}. Il sera noté après la date limite.`);
 }
 
+// Submission through the "Rendu" issue form: no fork, no git.
+async function renduFormulaire({ github, context }) {
+  const repo = context.repo;
+  const issue = context.payload.issue;
+  const author = issue.user.login;
+  const { slug, entries, errors } = R.checkRendu(issue.body);
+  const config = R.loadChallenge(slug);
+  let inscriptionIssue = null;
+  if (!config) errors.unshift(`L'épreuve \`${slug}\` n'existe pas.`);
+  else {
+    if (config.entrees_sortie && entries && entries !== config.entrees_sortie) {
+      errors.push(`sortie.json contient ${entries} entrées, ${config.entrees_sortie} attendues.`);
+    }
+    const mine = (await listChallengeIssues(github, repo, slug)).filter(
+      (i) => i.author.toLowerCase() === author.toLowerCase() && R.isActive(i) && i.labels.includes('inscrit'),
+    );
+    inscriptionIssue = mine[0] || null;
+    if (!inscriptionIssue) errors.unshift(`@${author} n'a pas de place active sur cette épreuve : inscrivez-vous d'abord.`);
+    else if (new Date() > R.deadline(inscriptionIssue.created_at, config)) errors.push('La date limite est dépassée.');
+  }
+
+  const current = R.labelsOf(issue);
+  for (const name of ['rendu-valide', 'rendu-invalide'].filter((l) => current.includes(l))) {
+    await github.rest.issues.removeLabel({ ...repo, issue_number: issue.number, name });
+  }
+  if (errors.length) {
+    await github.rest.issues.addLabels({ ...repo, issue_number: issue.number, labels: ['rendu-invalide'] });
+    await comment(github, repo, issue.number, ['Rendu non conforme :', '', ...errors.map((e) => `- ${e}`), '', 'Modifiez cette demande (bouton « … » puis « Edit ») : le robot revérifie aussitôt.'].join('\n'));
+    return;
+  }
+  await github.rest.issues.addLabels({ ...repo, issue_number: issue.number, labels: ['rendu-valide', `challenge:${slug}`] });
+  await github.rest.issues.update({ ...repo, issue_number: issue.number, title: `Rendu : ${slug} — ${author}` });
+  await github.rest.issues.addLabels({ ...repo, issue_number: inscriptionIssue.number, labels: ['rendu'] });
+  await comment(github, repo, issue.number, `Rendu conforme, rattaché à l'inscription #${inscriptionIssue.number}. Vous pouvez encore le modifier jusqu'à la date limite ; il sera noté ensuite.`);
+}
+
 async function expiration({ github, context }) {
   const repo = context.repo;
   const issues = await github.paginate(github.rest.issues.listForRepo, { ...repo, labels: 'inscrit', state: 'open', per_page: 100 });
@@ -165,4 +201,4 @@ async function expiration({ github, context }) {
   }
 }
 
-module.exports = { inscription, abandon, rendu, renduDepuisSignal, expiration };
+module.exports = { inscription, abandon, rendu, renduDepuisSignal, renduFormulaire, expiration };

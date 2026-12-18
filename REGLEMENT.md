@@ -12,15 +12,19 @@
 
 ## Rendu
 
-- Tout le rendu tient dans `rendus/<épreuve>/<pseudo-github>/`. Une pull request qui touche
-  un autre fichier est refusée par le robot.
-- Le rendu contient ce que l'épreuve demande, plus :
-  - `VIDEO.md` : le lien d'une vidéo de 5 minutes au plus (Loom, YouTube non répertoriée) où
-    vous montrez le travail et expliquez vos choix ;
-  - `PROCESS.md` : les prompts, skills, agents et scripts utilisés avec Claude.
-- Aucun identifiant, mot de passe, clé d'API ni jeton dans le dépôt. Un rendu qui en contient
-  est refusé et la pull request fermée.
-- Les pull requests sont publiques : ne mettez dans le rendu rien de confidentiel.
+- Le rendu se dépose par le [formulaire de rendu](../../issues/new?template=rendu.yml), avant la
+  date limite. Il contient :
+  - le code : lien d'un dépôt public, ou archive .zip glissée dans le champ ;
+  - le contenu de `sortie.json` ;
+  - le lien d'une vidéo de 5 minutes au plus (Loom, YouTube non répertoriée) où vous montrez le
+    travail et expliquez vos choix.
+- Le code contient les fichiers que l'épreuve demande, dont `PROCESS.md` : les prompts,
+  skills, agents et scripts utilisés avec Claude.
+- Une pull request dans `rendus/<épreuve>/<pseudo-github>/` reste acceptée. Elle ne doit toucher
+  aucun autre fichier, et contient alors `VIDEO.md` et `PROCESS.md`.
+- Aucun identifiant, mot de passe, clé d'API ni jeton dans le rendu. Un rendu qui en contient
+  est refusé.
+- Les rendus sont publics : n'y mettez rien de confidentiel.
 
 ## Notation
 

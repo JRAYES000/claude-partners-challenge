@@ -201,16 +201,21 @@ Une entrée par commentaire du banc.
 
 ## Le rendu
 
-Tout tient dans `rendus/instagram-prospection-naturo/<votre-pseudo>/`.
+Il se dépose par le [formulaire de rendu](https://github.com/JRAYES000/claude-partners-challenge/issues/new?template=rendu.yml),
+sans fork ni git. Le formulaire demande trois choses :
+
+- **le code** : le lien de votre dépôt public, ou une archive .zip glissée dans le champ ;
+- **`sortie.json`** : la sortie de l'agent sur les 48 commentaires du banc, collée telle quelle ;
+- **la vidéo** : un lien vers 5 minutes au plus.
+
+Le code contient ces fichiers :
 
 | Fichier | Contenu |
 |---|---|
-| `sortie.json` | La sortie de l'agent sur les 48 commentaires du banc |
-| code source | L'agent, lançable en une commande décrite dans `README.md` |
+| code source | L'agent, lançable en une commande |
 | `README.md` | Installation, commande de lancement, architecture en 10 lignes |
 | `STRATEGIE.md` | Comment l'agent traite les sept points de la mission, et le taux de réponse que vous visez |
 | `SECURITE.md` | Comment le compte est protégé : budget, arrêt, compte vérifié, journal, connecteur réel |
-| `VIDEO.md` | Lien de votre vidéo de 5 minutes au plus |
 | `PROCESS.md` | Prompts, skills, agents et scripts utilisés avec Claude |
 
 ## La grille (100 points)

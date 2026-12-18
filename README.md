@@ -16,16 +16,21 @@ mission réelle.
 Chaque épreuve accueille **3 consultants au plus**. Une place se libère si un inscrit abandonne
 ou dépasse le délai.
 
-## Participer en 4 étapes
+## Participer en 3 étapes
+
+Aucun fork ni git à connaître : tout se fait par deux formulaires.
 
 1. Avoir une fiche publiée sur claudepartners.fr ([s'inscrire](https://claudepartners.fr/prestataires/inscription/)).
-2. Ouvrir une [demande d'inscription](../../issues/new?template=inscription.yml) : épreuve choisie
+2. Remplir la [demande d'inscription](../../issues/new?template=inscription.yml) : épreuve choisie
    et lien de votre fiche. Le robot répond en une minute : place attribuée ou épreuve complète.
-3. Faire un fork du dépôt et travailler **seulement** dans `rendus/<épreuve>/<votre-pseudo-github>/`.
-4. Ouvrir une pull request avant la date limite indiquée par le robot. Le robot vérifie le
-   dossier et l'inscription.
+3. Avant la date limite, remplir le [formulaire de rendu](../../issues/new?template=rendu.yml) :
+   le lien de votre dépôt public ou une archive .zip glissée dans le champ, votre `sortie.json`
+   collé tel quel, et le lien de votre vidéo. Le robot vérifie en une minute ; vous pouvez
+   modifier le rendu jusqu'à la date limite.
 
 Pour libérer votre place : écrivez `/abandon` en commentaire de votre demande d'inscription.
+
+Vous préférez git ? Une pull request dans `rendus/<épreuve>/<votre-pseudo-github>/` reste acceptée.
 
 ## Notation
 

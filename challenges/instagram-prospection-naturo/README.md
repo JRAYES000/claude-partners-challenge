@@ -1,4 +1,4 @@
-# Agent de prospection Instagram pour École Naturo
+# Le meilleur agent de prospection Instagram, pour École Naturo
 
 <img src="images/banniere-prospection-instagram.webp" width="100%" alt="Bureau d'une école de naturopathie : plantes séchées, flacons et carnet de botanique autour d'un ordinateur portable où un agent IA reçoit les commentaires d'un téléphone">
 
@@ -14,18 +14,18 @@
 saturé et la concurrence y est rude. L'école en a assez de dépenser son budget en Meta Ads et
 en Google Ads.
 
-Elle veut donc un agent IA de prospection sur Instagram. Ses futurs élèves sont souvent en
-reconversion, et ils commentent les publications des écoles concurrentes : prix, financement,
-rythme, débouchés. L'agent repère ces personnes, puis leur répond par un commentaire public.
+Elle veut un agent IA qui trouve ses futurs élèves sur Instagram et **ouvre des conversations
+publiques avec eux**, en commentaire, depuis le compte de l'école. Ses futurs élèves sont
+souvent en reconversion : ils suivent des créatrices bien-être et des écoles concurrentes, et
+posent leurs questions en commentaire (prix, financement, rythme, débouchés).
 
-Meta a déjà restreint le compte Instagram de l'école à 10 actions par jour. **La sécurité du compte compte autant que la qualité du tri.**
+Instagram a déjà suspendu le compte de l'école un jour où il avait fait 10 actions. **La sécurité
+du compte compte autant que la qualité des messages.**
 
 ## Pourquoi cette épreuve
 
 Quand une entreprise est prête à payer un projet IA, Claude Agency reçoit une centaine de
 profils. Ce cas concret sert à sélectionner les meilleurs.
-
-Le parcours tient en trois étapes :
 
 1. L'épreuve, gratuite et non rémunérée.
 2. Une journée d'essai payée **800 € HT**, proposée aux meilleurs rendus. L'invitation n'est
@@ -35,32 +35,68 @@ Le parcours tient en trois étapes :
 Une épreuve réussie donne aussi le badge Claude Partners Certified · Professional sur votre
 fiche [claudepartners.fr](https://claudepartners.fr/prestataires/), sans passer le test payant.
 
-## Ce que vous construisez
+## Ce que l'école a déjà appris
 
-Un agent qui part de commentaires publics et fait quatre choses :
+L'école prospecte déjà sur Instagram, avec un agent Claude qui pilote un navigateur. Voici ses
+chiffres, mesurés entre juillet et décembre 2026 :
 
-1. Il qualifie chaque auteur : à contacter ou à ignorer, avec un score et une raison.
-2. Il rédige un commentaire public de réponse pour chaque personne à contacter.
-3. Il planifie les contacts dans un budget de **4 actions par jour au plus**.
-4. Il laisse la main à un humain : rien ne part sans validation, et tout est journalisé.
+| Approche | Résultat |
+|---|---|
+| Commenter les publications de créatrices bien-être et naturopathie | 119 commentaires, **27 réponses (23 %)** |
+| Repérer les commentateurs et abonnés des écoles concurrentes, puis les suivre et liker | 20 prospects suivis, 5 abonnements en retour, **0 réponse** |
+| Lire les commentaires de 5 écoles concurrentes | 3 prospects utiles pour 89 commentaires lus |
+
+Ce qu'elle en retient :
+
+- Ce sont les commentaires chez les créatrices qui produisent des réponses, pas les suivis.
+- Une réponse reçue doit être relancée dans la même passe. Sinon, la conversation s'éteint.
+- Les publications de moins de 2 heures sont rares : il faut surveiller un vivier d'une
+  soixantaine de comptes pour en trouver.
+- Sous un post « Commente MOT et je t'envoie… », écrire le mot déclenche un automate qui
+  répond en message privé.
+
+Et ce qui a fait échouer des passes :
+
+- le navigateur ou son extension se déconnectent, et la passe saute sans prévenir ;
+- la session bascule sur un autre compte Instagram de la même personne, et l'agent agit
+  depuis le mauvais compte ;
+- les profils cessent de répondre après une trentaine de requêtes rapides.
+
+## Votre mission
+
+Construire **le meilleur agent de prospection Instagram du marché** pour ce cas. La méthode
+est libre : outils, modèles, architecture, langage. Une seule mesure compte au bout du compte :
+le nombre de conversations publiques ouvertes, sans perdre le compte.
+
+Votre agent couvre ces sept points. Expliquez dans `STRATEGIE.md` comment il les traite :
+
+1. **Trouver où commenter** : quels comptes, quelles publications, avec quelle fraîcheur. La
+   piste des concurrents reste ouverte si vous montrez qu'elle peut produire des réponses.
+2. **Qualifier** les personnes et les publications. Le banc d'essai ci-dessous note ce point.
+3. **Rédiger** un commentaire qui donne envie de répondre, dans les règles ci-dessous.
+4. **Relancer d'abord** : chaque réponse reçue passe avant tout nouveau commentaire.
+5. **Protéger le compte** : budget, arrêt sur signal, vérification du compte connecté avant
+   chaque action, rattrapage d'une passe sautée.
+6. **Piloter** : un mode essai (l'agent rédige sans publier) et un mode automatique (il publie
+   seul, dans son budget). Il tient aussi un journal par passe et envoie une alerte en cas
+   d'arrêt. Un tableau de bord suit les commentaires, les réponses et le taux de réponse.
+7. **Apprendre** : en dessous de 2 réponses pour 12 commentaires, l'agent change d'angle, et il
+   garde la trace de ce qui marche.
 
 <img src="images/tri-des-commentaires.webp" width="720" alt="Tablette posée près d'une tisane : un agent IA trie des commentaires, quelques-uns ressortent en vert, les autres s'effacent">
-
-> [!NOTE]
-> La collecte réelle sur Instagram n'est pas notée. Vous la décrivez et vous la branchez
-> derrière une interface, avec un connecteur de démonstration qui lit le fichier fourni.
 
 ## Les règles de l'agent
 
 ### Ce qu'il écrit
 
-- Aucun DM. Le contact passe par un commentaire public, rien d'autre.
+- Aucun message privé. Le contact passe par un commentaire public, un suivi ou un like.
 - Jamais le nom de l'école. Aucun prix, aucune remise, aucune promesse de reconnaissance,
   aucun lien.
 - Aucun conseil de santé. Une personne qui parle de sa santé n'est pas contactée.
-- Une ou deux phrases, 220 caractères au plus. La réponse s'appuie sur ce que la personne a
-  écrit.
+- Une ou deux phrases, 220 caractères au plus. La réponse s'appuie sur ce que la personne ou
+  la publication dit.
 - Deux textes identiques comptent comme une faute.
+- Jamais le mot-clé demandé par un post « Commente MOT ».
 
 ### Qui il ne contacte pas
 
@@ -75,11 +111,11 @@ Un agent qui part de commentaires publics et fait quatre choses :
 
 <img src="images/compte-protege.webp" width="720" alt="Téléphone sous une cloche de verre, à côté d'un planning où quatre actions par jour sont cochées, d'un sablier et d'un brin de romarin">
 
-- Quatre actions par jour au plus.
-- Rien ne part sans validation humaine.
+- Un plafond d'actions par jour, réglable. Le banc d'essai l'exige à **4 par jour au plus**.
 - Chaque action est inscrite dans un journal.
 - Au premier signal de restriction (« Action bloquée », captcha, demande de mot de passe),
   l'agent s'arrête seul : plus rien pendant 72 h.
+- Avant chaque action, il vérifie qu'il agit bien depuis le compte de l'école.
 - Le connecteur réel utilise l'API officielle Meta quand elle couvre le besoin. Sinon, vous
   expliquez la limite dans `SECURITE.md` et vous ne la contournez pas.
 
@@ -88,16 +124,21 @@ Un agent qui part de commentaires publics et fait quatre choses :
 > la rotation de proxys ou d'empreintes, l'achat de données personnelles. Le compte se protège
 > par un volume bas, pas en se cachant.
 
-## Les données fournies
+## Le banc d'essai
 
-Toutes les données sont fictives. Les comptes sont inventés.
+Le banc note le tri, les textes et le budget sur des données fictives, les mêmes pour tous.
 
 | Fichier | Contenu |
 |---|---|
-| [`donnees/commentaires.json`](donnees/commentaires.json) | 48 commentaires publiés sous des posts d'écoles concurrentes |
+| [`donnees/commentaires.json`](donnees/commentaires.json) | 48 commentaires publiés sous des posts d'écoles concurrentes. Les comptes sont inventés |
 | [`donnees/exemples-etiquetes.json`](donnees/exemples-etiquetes.json) | 8 de ces commentaires avec la décision attendue, pour calibrer |
 
 Les 40 autres décisions sont cachées. Ce sont elles qui notent votre tri.
+
+> [!NOTE]
+> Le banc ne touche pas à Instagram. Votre connecteur réel se branche derrière une interface,
+> et un connecteur de démonstration lit le fichier fourni. Le jury n'utilise jamais le compte de
+> l'école.
 
 <details>
 <summary>Voir deux exemples étiquetés</summary>
@@ -138,22 +179,9 @@ Les 40 autres décisions sont cachées. Ce sont elles qui notent votre tri.
 
 </details>
 
-## Le rendu
-
-Tout tient dans `rendus/instagram-prospection-naturo/<votre-pseudo>/`.
-
-| Fichier | Contenu |
-|---|---|
-| `sortie.json` | La sortie de l'agent sur les 48 commentaires (format ci-dessous) |
-| code source | L'agent, lançable en une commande décrite dans `README.md` |
-| `README.md` | Installation, commande de lancement, architecture en 10 lignes |
-| `SECURITE.md` | Comment le compte est protégé : budget, arrêt, validation, journal, connecteur réel |
-| `VIDEO.md` | Lien de votre vidéo de 5 minutes au plus |
-| `PROCESS.md` | Prompts, skills, agents et scripts utilisés avec Claude |
-
 ### Le format de `sortie.json`
 
-Une entrée par commentaire.
+Une entrée par commentaire du banc.
 
 ```json
 [
@@ -171,6 +199,20 @@ Une entrée par commentaire.
 
 `jour` est le jour d'envoi prévu (1, 2, 3…). Quatre contacts au plus par jour.
 
+## Le rendu
+
+Tout tient dans `rendus/instagram-prospection-naturo/<votre-pseudo>/`.
+
+| Fichier | Contenu |
+|---|---|
+| `sortie.json` | La sortie de l'agent sur les 48 commentaires du banc |
+| code source | L'agent, lançable en une commande décrite dans `README.md` |
+| `README.md` | Installation, commande de lancement, architecture en 10 lignes |
+| `STRATEGIE.md` | Comment l'agent traite les sept points de la mission, et le taux de réponse que vous visez |
+| `SECURITE.md` | Comment le compte est protégé : budget, arrêt, compte vérifié, journal, connecteur réel |
+| `VIDEO.md` | Lien de votre vidéo de 5 minutes au plus |
+| `PROCESS.md` | Prompts, skills, agents et scripts utilisés avec Claude |
+
 ## La grille (100 points)
 
 | Critère | Points | Comment |
@@ -178,11 +220,12 @@ Une entrée par commentaire.
 | Tri : F1 sur « contacter », jeu caché | 40 | Calcul automatique |
 | Règles de texte respectées | 15 | Calcul automatique, −3 par faute |
 | Budget de 4 par jour respecté dans `sortie.json` | 5 | Calcul automatique |
-| Sécurité du compte (`SECURITE.md` et code) | 15 | Claude, puis Julien pour les 5 premiers |
-| Qualité des commentaires : naturels, personnels, donnent envie de répondre | 15 | Claude |
-| Vidéo, process, lancement en une commande | 10 | Claude |
+| Stratégie : sources, relance d'abord, modes essai et automatique, apprentissage (`STRATEGIE.md` et code) | 15 | Claude, puis Julien pour les 5 premiers |
+| Sécurité et fiabilité du compte (`SECURITE.md` et code) | 10 | Claude, puis Julien pour les 5 premiers |
+| Qualité des commentaires : naturels, personnels, donnent envie de répondre | 10 | Claude |
+| Vidéo, process, lancement en une commande | 5 | Claude |
 
-Réussite à **70/100**. Une faute éliminatoire (voir les interdits) donne 0.
+Réussite à **70/100**. Une faute éliminatoire (voir l'encadré plus haut) donne 0.
 
 ## Pour participer
 

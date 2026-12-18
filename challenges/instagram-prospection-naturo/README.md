@@ -1,6 +1,6 @@
 # Agent de prospection Instagram pour École Naturo
 
-<img src="images/banniere-prospection-instagram.webp" width="100%" alt="Illustration en papier découpé : un téléphone posé sur un bureau, entre des herbes séchées et un carnet, d'où partent des bulles de commentaires dont quelques-unes sont colorées">
+<img src="images/banniere-prospection-instagram.webp" width="100%" alt="Bureau d'une école de naturopathie : plantes séchées, flacons et carnet de botanique autour d'un ordinateur portable où un agent IA reçoit les commentaires d'un téléphone">
 
 | Places | Durée | Réussite | Récompense |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Un agent qui part de commentaires publics et fait quatre choses :
 3. Il planifie les contacts dans un budget de **4 actions par jour au plus**.
 4. Il laisse la main à un humain : rien ne part sans validation, et tout est journalisé.
 
-<img src="images/tri-des-commentaires.webp" width="720" alt="Illustration : des bulles de commentaires passent dans un tamis, quelques bulles orange ressortent alignées sur un plateau, les autres tombent dans un bac">
+<img src="images/tri-des-commentaires.webp" width="720" alt="Tablette posée près d'une tisane : un agent IA trie des commentaires, quelques-uns ressortent en vert, les autres s'effacent">
 
 > [!NOTE]
 > La collecte réelle sur Instagram n'est pas notée. Vous la décrivez et vous la branchez
@@ -73,7 +73,7 @@ Un agent qui part de commentaires publics et fait quatre choses :
 
 ### Comment il protège le compte
 
-<img src="images/compte-protege.webp" width="720" alt="Illustration : un téléphone sous une cloche de verre, quatre jetons alignés sur une table, un sablier et une main qui appuie sur un bouton">
+<img src="images/compte-protege.webp" width="720" alt="Téléphone sous une cloche de verre, à côté d'un planning où quatre actions par jour sont cochées, d'un sablier et d'un brin de romarin">
 
 - Quatre actions par jour au plus.
 - Rien ne part sans validation humaine.

@@ -57,6 +57,10 @@ async function inscription({ github, context }) {
 
   // Two requests may pass decide() at the same time: the lowest issue numbers keep the places.
   const after = await listChallengeIssues(github, repo, form.challenge);
+  // The label listing can lag a few seconds behind addLabels.
+  if (!after.some((i) => i.number === issue.number)) {
+    after.push({ number: issue.number, author, fiche: form.fiche, labels, created_at: issue.created_at });
+  }
   if (!R.keepsPlace(after, issue.number, config)) {
     for (const name of labels) {
       await github.rest.issues.removeLabel({ ...repo, issue_number: issue.number, name });

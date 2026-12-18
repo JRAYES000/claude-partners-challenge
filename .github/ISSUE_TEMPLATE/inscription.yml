@@ -1,0 +1,33 @@
+name: Inscription à une épreuve
+description: Réserver une des 3 places d'une épreuve
+title: "Inscription"
+labels: ["inscription"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Le robot répond en une minute : place attribuée, ou épreuve complète.
+        Lisez d'abord le [règlement](../blob/main/REGLEMENT.md).
+  - type: dropdown
+    id: challenge
+    attributes:
+      label: Épreuve
+      options:
+        - instagram-prospection-naturo — Agent de prospection Instagram (École Naturo)
+    validations:
+      required: true
+  - type: input
+    id: fiche
+    attributes:
+      label: Fiche claudepartners.fr
+      description: Lien de votre fiche publiée
+      placeholder: https://claudepartners.fr/prestataires/votre-slug/
+    validations:
+      required: true
+  - type: checkboxes
+    id: reglement
+    attributes:
+      label: Règlement
+      options:
+        - label: J'ai lu le règlement et j'accepte la cession des droits sur mon rendu.
+          required: true
